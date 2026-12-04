@@ -3,10 +3,14 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import Header from './components/home'  
+import {Main,Footer} from './components/home'  
+
 
 function App() {
-  const [count, setCount] = useState(0)
-const initState = {
+
+const [initState, setInitState] = useState(
+{
   accounts: [
     {
       id: 1,
@@ -57,10 +61,14 @@ const initState = {
       accountType: "Student accounts"
     }
   ]
-};
+})
+
+
   return (
     <>
-
+<Header/>
+<Main accounts = {initState.accounts}/>
+<Footer/>
     </>
   )
 }
