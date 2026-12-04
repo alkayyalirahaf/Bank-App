@@ -17,7 +17,7 @@ function Header(){
 }
 
 function Main(props){
-        const accounts=props.accounts;
+     const accounts=props.accounts;
 
     return <>
     {accounts.map(account =>  <div className="account-card" key={account.id}>

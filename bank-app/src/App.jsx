@@ -5,6 +5,7 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import Header from './components/home'  
 import {Main,Footer} from './components/home'  
+import Form from './components/Form'  
 
 
 function App() {
@@ -60,13 +61,18 @@ const [initState, setInitState] = useState(
       accountNumber: "369852",
       accountType: "Student accounts"
     }
-  ]
+  ],
+
+  numberOfAccounts: 8
+
 })
 
 
   return (
     <>
 <Header/>
+  <Form />
+
 <Main accounts = {initState.accounts}/>
 <Footer/>
     </>
