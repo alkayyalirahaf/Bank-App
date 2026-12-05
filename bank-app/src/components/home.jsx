@@ -24,6 +24,7 @@ function Main(props){
             <h2>{account.customerName}</h2>
             <h3>Account : {account.accountNumber}</h3>
             <h4>Acoount Type : {account.accountType}</h4>
+            <button type='button' onClick={() => props.deleteAccount(account.id)}>Delete Account</button>
         </div>)}
     
     </>

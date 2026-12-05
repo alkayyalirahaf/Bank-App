@@ -2,14 +2,30 @@
 import { useState } from 'react';
 
 
-function Form() {
-    
+function Form({addAccount}) {
+
 const [customerName, setCustomerName] = useState("");
 const [accountNumber, setAccountNumber] = useState("");
 const [accountType, setAccountType] = useState("");
 
+
+function handleSubmit(e) {
+  e.preventDefault();
+
+  const newAccount = {
+    id: Date.now(),
+    customerName,
+    accountNumber,
+    accountType
+  };
+
+  addAccount(newAccount);
+
+}
+
+
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
 
       <input type="text" placeholder="Customer Name" value = {customerName} onChange={(e) => setCustomerName(e.target.value)} />
 

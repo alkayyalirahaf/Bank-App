@@ -68,12 +68,32 @@ const [initState, setInitState] = useState(
 })
 
 
+//function to send newaccount to Form component 
+function addAccount(newAccount) {
+  setInitState(prevState => ({
+    ...prevState,
+    accounts: [...prevState.accounts, newAccount],
+    numberOfAccounts: prevState.accounts.length + 1
+  }));
+}
+
+
+function deleteAccount(id) {
+
+  setInitState(prevState => ({
+    ...prevState,
+    accounts: prevState.accounts.filter(account => account.id !== id),
+    numberOfAccounts: prevState.accounts.length - 1
+  }));
+}
+
+console.log(initState);
   return (
     <>
 <Header/>
-  <Form />
+  <Form addAccount={addAccount} />
 
-<Main accounts = {initState.accounts}/>
+<Main accounts = {initState.accounts}   deleteAccount={deleteAccount} />
 <Footer/>
     </>
   )
