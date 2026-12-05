@@ -1,16 +1,73 @@
-# React + Vite
+# Bank App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple Bank Application built with **React.js** and **Vite** as part of a React learning assignment.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Display bank accounts in individual cards.
+- Add new bank accounts using a form.
+- Delete existing bank accounts.
+- Automatically update the total number of accounts.
+- Store accounts in the browser using Local Storage.
+- Restore saved accounts when the page is refreshed.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Vite
+- Browser Local Storage
 
-## Expanding the ESLint configuration
+## React Concepts Practiced
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Functional Components
+- Props
+- useState Hook
+- useEffect Hook
+- Event Handling
+- Array Methods (`map`, `filter`)
+- Spread Syntax
+- State Management
+- Controlled Components
+- Conditional Rendering
+- Local Storage and JSON (`stringify` and `parse`)
+
+## Installation and Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone YOUR_REPOSITORY_URL
+   ```
+
+2. Navigate to the project folder:
+
+   ```bash
+   cd bank-app
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL provided by Vite in your browser.
+
+## Data Persistence
+
+The application uses browser Local Storage to save account information.
+
+- Existing accounts are loaded when the application starts.
+- New accounts are saved automatically.
+- Deleted accounts are removed from the saved data.
+- Account information remains available after refreshing the page.
+
