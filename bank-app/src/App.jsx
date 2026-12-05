@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -6,12 +5,24 @@ import './App.css'
 import Header from './components/home'  
 import {Main,Footer} from './components/home'  
 import Form from './components/Form'  
-
+import { useState, useEffect } from 'react';
 
 function App() {
 
-const [initState, setInitState] = useState(
-{
+const [initState, setInitState] = useState(() =>{
+
+  const savedAccounts = localStorage.getItem("accounts")
+
+  if(savedAccounts){
+    const accounts = JSON.parse(savedAccounts);
+    return {
+      accounts:accounts,
+      numberOfAccounts:accounts.length
+    };
+  }
+
+
+  return{
   accounts: [
     {
       id: 1,
@@ -65,7 +76,15 @@ const [initState, setInitState] = useState(
 
   numberOfAccounts: 8
 
-})
+};
+});
+
+
+
+
+useEffect(() => {
+  localStorage.setItem("accounts", JSON.stringify(initState.accounts));
+}, [initState.accounts]);
 
 
 //function to send newaccount to Form component 
