@@ -1,6 +1,6 @@
-
-import React, { useState } from 'react';
-
+import { useContext } from 'react';
+import { BankContext } from '../context/BankProvider';
+import AccountCard from '../components/AccountCard'
 
 function Header(){
     return <>
@@ -17,15 +17,21 @@ function Header(){
 }
 
 function Main(props){
-     const accounts=props.accounts;
+ const { state} = useContext(BankContext);
 
     return <>
-    {accounts.map(account =>  <div className="account-card" key={account.id}>
-            <h2>{account.customerName}</h2>
-            <h3>Account : {account.accountNumber}</h3>
-            <h4>Acoount Type : {account.accountType}</h4>
-            <button type='button' onClick={() => props.deleteAccount(account.id)}>Delete Account</button>
-        </div>)}
+        <main>
+      <h2>Bank Accounts</h2>
+
+      <div className="accounts-container">
+        {state.accounts.map(account => (
+          <AccountCard
+            key={account.id}
+            accountId={account.id}
+          />
+        ))}
+      </div>
+    </main>
     
     </>
 }
